@@ -135,21 +135,24 @@
     $('.case-role', dlg).textContent = c.role; $('.case-del', dlg).textContent = c.del; $('.case-tools', dlg).textContent = c.tools;
     dlg.showModal();
   }));
-  // the showreel also plays in place: a full player (sound + controls) takes the preview's exact spot and size
+  // the showreel also plays in place: the YouTube player (sound + controls) takes the preview's exact spot and size.
+  // The silent loop stays as the preview; data-yt on the button is the YouTube video ID of the full reel.
   const reelBtn = $('[data-reel]');
   function stopReel() {
     const p = $('.vf-player'); if (!p) return;
-    $('video', p).pause(); p.remove(); reelBtn.hidden = false;
+    p.remove(); reelBtn.hidden = false;
   }
   reelBtn.addEventListener('click', () => {
     stopTile(); stopReel();
     const p = document.createElement('div');
     p.className = 'viewfinder vf-player';
-    p.innerHTML = `<video controls playsinline preload="auto" poster="assets/hero-poster.webp" src="assets/hero.mp4" aria-label="Showreel"></video>
+    p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(reelBtn.dataset.yt)}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+      title="Showreel" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <button class="card-stop mono" type="button" aria-label="Stop showreel">✕</button>`;
     $('.card-stop', p).addEventListener('click', () => { stopReel(); reelBtn.focus(); });
     reelBtn.before(p); reelBtn.hidden = true;
-    $('video', p).play().catch(() => {});
+    if (vf) vf.pause();
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   $$('[aria-disabled="true"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));

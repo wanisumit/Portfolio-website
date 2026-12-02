@@ -132,7 +132,9 @@ main { position: relative; }
 .viewfinder[hidden] { display: none; }
 /* showreel playing in place: same box as the preview, whole frame visible, native controls */
 .vf-player { background: #000; }
-.vf-player video, .vf-player:hover video { transform: none; object-fit: contain; }
+.vf-player iframe { display: block; width: 100%; height: 100%; border: 0; }
+.viewfinder:hover .card-play, .viewfinder:focus-visible .card-play { background: var(--mint); scale: 1.08; }
+.viewfinder:hover .card-play svg, .viewfinder:focus-visible .card-play svg { fill: #0c0e0e; }
 .intro-copy { grid-column: 3 / 5; padding: 0 14px 0 calc(14px + 2vw); }
 .big { font: 500 clamp(26px, 3.2vw, 50px)/1.12 var(--body); letter-spacing: -.025em; max-width: 24ch; }
 .big .w { color: var(--soft); transition: color .35s linear; }
@@ -236,8 +238,6 @@ html:not(.js) .contact .ln > span { transform: none; }
 .case-dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
 .case-dl dt { color: var(--soft); }
 .case-dl dd { text-transform: none; letter-spacing: 0; font-size: 13.5px; }
-.reel-sheet video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
-.reel-cap { padding: 14px 20px 18px; color: var(--soft); }
 
 /* ---------- tablet & phone ---------- */
 @media (max-width: 960px) {

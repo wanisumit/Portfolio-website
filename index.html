@@ -27,7 +27,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/dm-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
@@ -91,9 +91,10 @@
   <!-- 02 intro / reel -->
   <section class="intro" id="reel" aria-labelledby="intro-title">
     <h2 class="sr" id="intro-title">About and showreel</h2>
-    <button class="viewfinder" type="button" data-reel aria-label="Play the showreel">
+    <button class="viewfinder" type="button" data-reel data-yt="2zbsyzQiqw4" aria-label="Play the showreel">
       <video muted loop playsinline preload="none" poster="assets/hero-poster.webp" data-lazy-src="assets/hero.mp4"></video>
       <span class="vf-meta mono">Showreel</span>
+      <span class="card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
     </button>
     <div class="intro-copy">
       <p class="big" data-words>I turn complex products into clear, moving stories. Brand films, UI motion and launch reels for teams who need people to understand, fast.</p>
@@ -190,13 +191,7 @@
   </div>
 </dialog>
 
-<dialog class="sheet reel-sheet" id="reel-dlg" aria-label="Showreel">
-  <form method="dialog"><button class="close mono" aria-label="Close">CLOSE ✕</button></form>
-  <video controls playsinline preload="none" poster="assets/hero-poster.webp" src="assets/hero.mp4"></video>
-  <p class="mono reel-cap">Showreel placeholder: the site's hero film. Replace with the real reel.</p>
-</dialog>
-
-<script src="main.js?v=39" defer></script>
+<script src="main.js?v=40" defer></script>
 <script type="module" src="mark3d.js?v=20"></script>
 </body>
 </html>
