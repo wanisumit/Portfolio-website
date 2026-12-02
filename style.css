@@ -124,8 +124,8 @@ main { position: relative; }
 /* ---------- intro ---------- */
 .intro { display: grid; grid-template-columns: repeat(4, 1fr); padding: clamp(110px, 16vh, 180px) var(--gut) clamp(90px, 12vh, 140px); background: var(--paper); align-items: start; }
 .viewfinder { grid-column: 1 / 3; position: relative; aspect-ratio: 16 / 9; margin: 0 14px; background: #0c0e0e; overflow: hidden; display: block; text-align: left; }
-.viewfinder video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform .8s var(--ease); }
-.viewfinder:hover video { transform: scale(1.07); }
+.viewfinder > img, .viewfinder video { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform .8s var(--ease); }
+.viewfinder:hover > img, .viewfinder:hover video { transform: scale(1.07); }
 .vf-meta { position: absolute; left: 16px; bottom: 12px; color: #fff; font-size: 11.5px; text-shadow: 0 1px 6px rgb(0 0 0 / .6); }
 .vf-play { position: absolute; right: 16px; bottom: 9px; background: var(--mint); color: #0c0e0e; padding: 4px 8px; font-size: 11.5px; transform: translateY(6px); opacity: 0; transition: .3s var(--ease); }
 .viewfinder:hover .vf-play, .viewfinder:focus-visible .vf-play { transform: none; opacity: 1; }
@@ -301,5 +301,5 @@ html:not(.js) .contact .ln > span { transform: none; }
   .js .hero-title .ln > span, .contact .ln > span { transform: none !important; transition: none; }
   .qr { opacity: 1; transform: none; transition: none; }
   .big .w { color: var(--ink); }
-  .card-media img, .viewfinder video { transition: none; }
+  .card-media img, .viewfinder > img, .viewfinder video { transition: none; }
 }

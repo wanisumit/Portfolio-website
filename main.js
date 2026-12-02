@@ -22,20 +22,12 @@
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
 
-  /* ---------- 5. intro: words light up as you read; the reel plays only when seen ---------- */
+  /* ---------- 5. intro: words light up as you read ---------- */
   const big = $('[data-words]');
   if (big) {
     big.innerHTML = big.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
   }
   const words = big ? $$('.w', big) : [];
-  const vf = $('.viewfinder video');
-  if (vf) {
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        if (!vf.src) { vf.src = vf.dataset.lazySrc; }
-        if (!RM.matches) vf.play().catch(() => {});
-      } else vf.pause();
-    }, { rootMargin: '150px' }).observe(vf);  }
 
   /* ---------- 6. contact headline ---------- */
   const contact = $('#contact');
@@ -136,7 +128,7 @@
     dlg.showModal();
   }));
   // the showreel also plays in place: the YouTube player (sound + controls) takes the preview's exact spot and size.
-  // The silent loop stays as the preview; data-yt on the button is the YouTube video ID of the full reel.
+  // The preview shows the video's YouTube thumbnail; data-yt on the button is the video ID.
   const reelBtn = $('[data-reel]');
   function stopReel() {
     const p = $('.vf-player'); if (!p) return;
@@ -152,7 +144,6 @@
       <button class="card-stop mono" type="button" aria-label="Stop showreel">✕</button>`;
     $('.card-stop', p).addEventListener('click', () => { stopReel(); reelBtn.focus(); });
     reelBtn.before(p); reelBtn.hidden = true;
-    if (vf) vf.pause();
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   $$('[aria-disabled="true"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
