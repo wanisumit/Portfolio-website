@@ -65,31 +65,39 @@
   /* ---------- 8. case sheets (demo content) ---------- */
   const CASES = [
     // yt: a YouTube video ID (the part after "watch?v="). When set, the tile shows a play button and the sheet plays the video.
-    { brand: 'NOVA Audio', tc: '00:42', title: 'Pulse launch film', img: 'assets/work/nova.webp', yt: '2zbsyzQiqw4',
+    { brand: 'NOVA Audio', tc: '00:42', title: 'Pulse launch film', img: 'assets/work/nova.webp', yt: 'M8-J7r1yiGs',
       brief: 'A launch film for a pair of over-ear headphones. The product never changes shape; the light around it carries the rhythm of the track.',
       role: 'Direction, 3D animation, edit', del: '42s hero film, 3 cutdowns', tools: 'After Effects, Premiere Pro' },
-    { brand: 'Ledgerly', tc: '00:30', title: 'App in motion', img: 'assets/work/ledgerly.webp',
+    { brand: 'Ledgerly', tc: '00:30', title: 'App in motion', img: 'assets/work/ledgerly.webp', yt: 'ivifGdUPd_0',
       brief: 'Product UI animated as layers in space, so the three core flows read in one glance on a store page.',
       role: 'UI animation, compositing', del: '30s reel, 12 UI loops', tools: 'After Effects' },
-    { brand: 'Kiln & Crema', tc: '00:20', title: 'Pour identity', img: 'assets/work/kiln.webp',
+    { brand: 'Kiln & Crema', tc: '00:20', title: 'Pour identity', img: 'assets/work/kiln.webp', yt: 'r9tAp5D1NGA',
       brief: 'An identity system built on one move: the pour. Every transition in the brand folds like espresso into milk.',
       role: 'Brand motion system', del: 'Logo animation, 8 transitions', tools: 'After Effects, Final Cut Pro' },
-    { brand: 'Bounce Fest', tc: '01:10', title: 'Festival titles', img: 'assets/work/bounce.webp',
+    { brand: 'Bounce Fest', tc: '01:10', title: 'Festival titles', img: 'assets/work/bounce.webp', yt: '2rDwAFWgnkA',
       brief: 'Opening titles for a three day music festival. Shapes stack and bounce on the beat, then fall into the line-up.',
       role: 'Design, animation', del: '70s title sequence, stage loops', tools: 'After Effects, Premiere Pro' },
-    { brand: 'Verde Skin', tc: '00:15', title: 'Ripple serum loop', img: 'assets/work/verde.webp',
+    { brand: 'Verde Skin', tc: '00:15', title: 'Ripple serum loop', img: 'assets/work/verde.webp', yt: 'RLfcsZsBkAo',
       brief: 'A seamless product loop for paid social. One ripple, timed so the first and last frame are the same.',
       role: 'Animation, finishing', del: '15s loop, 3 ratios', tools: 'After Effects, CapCut' },
-    { brand: 'Orbit Studio', tc: '00:08', title: 'Glass ring reveal', img: 'assets/work/orbit.webp',
+    { brand: 'Orbit Studio', tc: '00:08', title: 'Glass ring reveal', img: 'assets/work/orbit.webp', yt: 'UI0fBDU1pEQ',
       brief: 'An eight second sting for the start of every studio film. The ring turns once, catches the light, and settles.',
       role: 'Logo animation', del: '8s sting, 2s short version', tools: 'After Effects' },
-    { brand: 'Stride Run Co', tc: '6 × 00:15', title: 'Sprint social ads', img: 'assets/work/stride.webp',
+    { brand: 'Stride Run Co', tc: '6 × 00:15', title: 'Sprint social ads', img: 'assets/work/stride.webp', yt: 'fCvmWiPgE6I',
       brief: 'Six vertical ads cut for speed: the shoe enters on the first frame and the offer lands before the thumb moves.',
       role: 'Edit, motion graphics', del: '6 vertical ads, 9:16 and 4:5', tools: 'CapCut, Premiere Pro' },
-    { brand: 'Halo Climate Lab', tc: '01:30', title: 'How the lab works', img: 'assets/work/halo.webp',
+    { brand: 'Halo Climate Lab', tc: '01:30', title: 'How the lab works', img: 'assets/work/halo.webp', yt: '2YmiGGlZnAo',
       brief: 'A 2.5D explainer that walks through the lab one floating tile at a time, so a complicated process reads as a calm sequence.',
       role: 'Illustration, 2.5D animation', del: '90s explainer, 5 social clips', tools: 'After Effects, Final Cut Pro' }
   ];
+  // YouTube thumbnails: try the HD frame first; videos without one get a 120×90 grey placeholder (or an error), so fall back to hqdefault
+  $$('img[data-yt-fallback]').forEach(img => {
+    const swap = () => { if (img.dataset.ytFallback && img.src !== img.dataset.ytFallback) { img.src = img.dataset.ytFallback; delete img.dataset.ytFallback; } };
+    const check = () => { if (img.naturalWidth && img.naturalWidth <= 120) swap(); };
+    img.addEventListener('error', swap);
+    img.addEventListener('load', check);
+    if (img.complete) { img.naturalWidth ? check() : swap(); }
+  });
   const dlg = $('#case');
   // tiles with a YouTube video get a play button
   $$('[data-case]').forEach(btn => {
