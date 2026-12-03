@@ -258,7 +258,6 @@ dialog .info{display:flex;justify-content:space-between;align-items:end;gap:24px
         <a class="hello big" href="#" data-email aria-label="Let's cut it. Email Sumit">Let's cut it.</a>
         <div class="acts">
           <a class="play alt" href="#" data-email>Email me</a>
-          <a class="play" href="https://www.youtube.com/@sumitwani3685" target="_blank" rel="noopener">YouTube</a>
         </div>
       </div>
       <a class="wa" href="https://wa.me/918669395714?text=Hi%20Sumit%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Sumit on WhatsApp">
@@ -281,7 +280,6 @@ dialog .info{display:flex;justify-content:space-between;align-items:end;gap:24px
       <li><a href="https://www.linkedin.com/in/sumit-wani-/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M7.5 10.5v6M7.5 7.4v.1M11 16.5v-6M11 13.2c0-1.6 1-2.7 2.5-2.7s2.5 1 2.5 2.7v3.3"/></svg>LinkedIn</a></li>
       <li><a href="https://dribbble.com/Sumit_Wani" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7 4.2c3.6 4 6.2 9.4 7.4 16.6M2.7 10.2c5.6.6 11.4-.5 15.6-4.4M6 19.2c2.4-4.2 7.4-6.6 15.2-5.3"/></svg>Dribbble</a></li>
       <li><a href="https://www.behance.net/Sumit_Wani" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h5.2a2.6 2.6 0 0 1 0 5.2H2.5zM2.5 11.7h6a2.9 2.9 0 0 1 0 5.8h-6zM2.5 6.5v11M14.2 7h5.6M13.8 13.6h7.4c0-2.3-1.6-3.9-3.7-3.9s-3.7 1.7-3.7 3.9 1.6 3.9 3.7 3.9c1.4 0 2.6-.7 3.2-1.8"/></svg>Behance</a></li>
-      <li><a href="https://www.youtube.com/@sumitwani3685" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg>YouTube</a></li>
     </ul>
   </div>
   <div class="bottom">
@@ -314,7 +312,7 @@ dialog .info{display:flex;justify-content:space-between;align-items:end;gap:24px
 const EMAIL='wanisumit00@gmail.com';
 const WORK=[["r9tAp5D1NGA","Groww","Intro"],["UI0fBDU1pEQ","Blinkit",""],["2rDwAFWgnkA","Follio","Trailer"],["fCvmWiPgE6I","Corpwise","Intro video"],["ivifGdUPd_0","Stocktwits","Podcast intro"],["M8-J7r1yiGs","Uplane",""],["RLfcsZsBkAo","Fintech Podcast","Podcast intro"],["2YmiGGlZnAo","Hallucination AI",""]];
 const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('[data-email]').forEach(a=>a.href=EMAIL?`mailto:${EMAIL}`:'https://www.youtube.com/@sumitwani3685');
+document.querySelectorAll('[data-email]').forEach(a=>a.href=`mailto:${EMAIL}`);
 
 // hero stickers + marquee
 const cards=$('#cards');
