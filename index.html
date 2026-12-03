@@ -236,8 +236,6 @@ dialog .info{display:flex;justify-content:space-between;align-items:end;gap:24px
 .ld .pane{position:absolute;inset:0;transition:transform 1s cubic-bezier(.76,0,.24,1)}
 .ld .ink{background:var(--ink)}
 .ld .grn{background:var(--green);transform:translateY(100%)}
-.ld .who{position:absolute;right:var(--pad);top:clamp(20px,4vw,48px);text-align:right;font-weight:500;color:rgba(245,245,240,.7);line-height:1.4;transition:opacity .3s}
-.ld .who b{display:block;color:var(--cream);font-weight:800;font-size:20px}
 .ld .ui{position:absolute;inset:0;display:grid;place-items:center;padding:0 16px;transition:opacity .3s}
 .ld .tl{width:min(900px,100%)}
 .ld .lab{display:flex;justify-content:space-between;font-weight:500;color:rgba(245,245,240,.7);margin-bottom:12px;font-variant-numeric:tabular-nums}
@@ -249,7 +247,7 @@ dialog .info{display:flex;justify-content:space-between;align-items:end;gap:24px
 .ld .clip.hot{border-color:var(--green)}
 .ld .ph{position:absolute;top:0;bottom:0;width:2px;background:var(--green);left:0}
 .ld .bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--green);transform-origin:left;transform:scaleX(0);transition:opacity .3s}
-.ld.go .who,.ld.go .ui,.ld.go .bar{opacity:0}
+.ld.go .ui,.ld.go .bar{opacity:0}
 .ld.go .grn{transform:translateY(0)}
 .ld.go2 .grn,.ld.go2 .ink{transform:translateY(-100%)}
 html.loading,html.loading body{overflow:hidden}
@@ -258,7 +256,7 @@ html.loading,html.loading body{overflow:hidden}
 </style>
 </head>
 <body>
-<div class="ld" id="ld" aria-hidden="true"><div class="pane ink"></div><div class="pane grn"></div><div class="who"><b>Sumit Wani</b>Video editor &amp; motion designer</div><div class="ui"><div class="tl"><div class="lab"><b>Rendering portfolio</b><span id="ld-pc">0%</span></div><div class="track" id="ld-track"><div class="clip" style="--i:0;background-image:url(https://i.ytimg.com/vi/r9tAp5D1NGA/mqdefault.jpg)"></div><div class="clip" style="--i:1;background-image:url(https://i.ytimg.com/vi/UI0fBDU1pEQ/mqdefault.jpg)"></div><div class="clip" style="--i:2;background-image:url(https://i.ytimg.com/vi/2rDwAFWgnkA/mqdefault.jpg)"></div><div class="clip" style="--i:3;background-image:url(https://i.ytimg.com/vi/fCvmWiPgE6I/mqdefault.jpg)"></div><div class="clip" style="--i:4;background-image:url(https://i.ytimg.com/vi/ivifGdUPd_0/mqdefault.jpg)"></div><div class="clip" style="--i:5;background-image:url(https://i.ytimg.com/vi/M8-J7r1yiGs/mqdefault.jpg)"></div><div class="clip" style="--i:6;background-image:url(https://i.ytimg.com/vi/RLfcsZsBkAo/mqdefault.jpg)"></div><div class="clip" style="--i:7;background-image:url(https://i.ytimg.com/vi/2YmiGGlZnAo/mqdefault.jpg)"></div><div class="ph" id="ld-ph"></div></div></div></div><div class="bar" id="ld-bar"></div></div>
+<div class="ld" id="ld" aria-hidden="true"><div class="pane ink"></div><div class="pane grn"></div><div class="ui"><div class="tl"><div class="lab"><b>Rendering portfolio</b><span id="ld-pc">0%</span></div><div class="track" id="ld-track"><div class="clip" style="--i:0;background-image:url(https://i.ytimg.com/vi/r9tAp5D1NGA/mqdefault.jpg)"></div><div class="clip" style="--i:1;background-image:url(https://i.ytimg.com/vi/UI0fBDU1pEQ/mqdefault.jpg)"></div><div class="clip" style="--i:2;background-image:url(https://i.ytimg.com/vi/2rDwAFWgnkA/mqdefault.jpg)"></div><div class="clip" style="--i:3;background-image:url(https://i.ytimg.com/vi/fCvmWiPgE6I/mqdefault.jpg)"></div><div class="clip" style="--i:4;background-image:url(https://i.ytimg.com/vi/ivifGdUPd_0/mqdefault.jpg)"></div><div class="clip" style="--i:5;background-image:url(https://i.ytimg.com/vi/M8-J7r1yiGs/mqdefault.jpg)"></div><div class="clip" style="--i:6;background-image:url(https://i.ytimg.com/vi/RLfcsZsBkAo/mqdefault.jpg)"></div><div class="clip" style="--i:7;background-image:url(https://i.ytimg.com/vi/2YmiGGlZnAo/mqdefault.jpg)"></div><div class="ph" id="ld-ph"></div></div></div></div><div class="bar" id="ld-bar"></div></div>
 <script>document.documentElement.classList.add('loading')</script>
 <nav aria-label="Main">
   <a class="brand" href="#top"><img src="assets/logo-dark.svg" alt="">Sumit Wani</a>
