@@ -42,9 +42,9 @@ nav>*{pointer-events:auto}
 /* dark discs so the green icons stay visible over the green contact section too */
 .links a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--green);transition:background .3s var(--ease),color .3s,transform .4s var(--spring)}
 .links svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.links a:hover{background:var(--green);color:var(--ink);transform:rotate(-8deg)}
-.cta{padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--green);border:2px solid var(--green);font-weight:800;transition:transform .4s var(--spring)}
-.cta:hover{transform:rotate(-3deg) scale(1.05)}
+.links a:hover,.links a:focus-visible{background:var(--green);color:var(--ink);transform:rotate(-8deg)}
+.cta{padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--green);border:2px solid var(--green);font-weight:800;transition:transform .4s var(--spring),color .3s .15s}
+.cta:hover,.cta:focus-visible{color:var(--ink);transform:rotate(-3deg) scale(1.05)}
 
 /* hero */
 .hero{position:relative;z-index:2;min-height:100svh;display:grid;grid-template-rows:1fr auto;overflow-x:clip;background:var(--ink);color:var(--cream)}
@@ -126,7 +126,8 @@ h1 span+span{color:var(--green);text-shadow:1px 1px 0 #1BA866,2px 2px 0 #1BA866,
 .wa p svg{flex:none;color:var(--green)}
 .wa small{display:block;margin:4px 4px 0 34px;color:rgba(245,245,240,.6);font-size:15px;font-weight:500}
 .acts .play{margin:0}
-.acts .alt{background:var(--ink);color:var(--green);border-color:var(--ink)}
+.acts .alt{background:var(--ink);color:var(--green);border-color:var(--ink);transition:transform .45s var(--spring),color .3s .15s}
+.acts .alt:hover,.acts .alt:focus-visible{color:var(--ink)}
 .contact{padding-bottom:clamp(96px,10vw,140px)}
 /* footer: green band, same type as the rest of the page */
 .site-foot{position:relative;overflow:clip;perspective:700px;color:var(--cream);padding:0 var(--pad) 32px;background:var(--ink)}
@@ -141,7 +142,7 @@ h1 span+span{color:var(--green);text-shadow:1px 1px 0 #1BA866,2px 2px 0 #1BA866,
 .tagline{margin:14px 0 0;font-size:17px;font-weight:500;color:rgba(245,245,240,.66)}
 .social{display:flex;gap:10px;list-style:none;margin:0;padding:0}
 .social a{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid rgba(245,245,240,.35);font-size:16px;font-weight:800;transition:background .3s var(--ease),color .3s,transform .4s var(--spring)}
-.social a:hover{background:var(--green);border-color:var(--green);color:var(--ink);transform:rotate(-3deg)}
+.social a:hover,.social a:focus-visible{border-color:var(--green);color:var(--ink);transform:rotate(-3deg)}
 .social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .site-foot .bottom{display:flex;justify-content:space-between;margin-top:64px;padding-top:24px;border-top:1px solid rgba(245,245,240,.14);font-size:16px;font-weight:500;color:rgba(245,245,240,.75)}
 .site-foot .bottom a:hover{color:var(--green)}
@@ -151,7 +152,7 @@ dialog{border:0;padding:0;background:transparent;width:min(1200px,92vw,calc((100
 dialog::backdrop{background:rgba(14,16,15,.92)}
 dialog .frame{aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
 dialog iframe{width:100%;height:100%;border:0}
-dialog .x{position:absolute;top:-56px;right:0;background:var(--green);border:0;color:var(--ink);border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer}
+dialog .x{position:absolute;bottom:calc(100% + 8px);right:0;background:var(--green);border:0;color:var(--ink);border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;cursor:pointer}
 dialog .info{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:20px;color:var(--cream)}
 .p-type{margin:0 0 6px;font-weight:500;font-size:16px;color:var(--green)}
 #p-title{font-size:clamp(40px,5vw,72px)}
@@ -161,7 +162,16 @@ dialog .info{display:flex;justify-content:space-between;align-items:end;gap:24px
 .p-nav{display:flex;align-items:center;gap:12px;font-weight:800;font-variant-numeric:tabular-nums}
 .p-nav[hidden]{display:none}
 .p-nav button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(245,245,240,.35);background:none;color:var(--cream);display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
-.p-nav button:hover{background:var(--green);border-color:var(--green);color:var(--ink)}
+.p-nav button:hover,.p-nav button:focus-visible{border-color:var(--green);color:var(--ink)}
+
+/* diagonal sweep: a slanted fill sweeps across every button on hover (cream on green buttons, green on the rest) */
+.cta,.play,.social a,.p-nav button{position:relative;overflow:hidden;isolation:isolate;--sweep:var(--green)}
+.hero .play{--sweep:var(--cream);transition:transform .45s var(--spring),border-color .3s .25s}
+/* the green border would stay as a ring around the cream fill, so it turns cream too */
+.hero .play:hover,.hero .play:focus-visible{border-color:var(--cream)}
+.cta::before,.play::before,.social a::before,.p-nav button::before{content:"";position:absolute;top:0;bottom:0;left:-30%;width:160%;z-index:-1;background:var(--sweep);transform:translateX(-101%) skewX(-25deg);transition:transform .55s cubic-bezier(.76,0,.24,1);pointer-events:none}
+.cta:hover::before,.play:hover::before,.social a:hover::before,.p-nav button:hover::before,
+.cta:focus-visible::before,.play:focus-visible::before,.social a:focus-visible::before,.p-nav button:focus-visible::before{transform:translateX(0) skewX(-25deg)}
 
 /* touch screens: no hover, so show what hover would reveal */
 @media (hover:none){.shot .go{transform:scale(1)}.wa small .scan{display:none}}
